@@ -17,9 +17,9 @@ PlotDataDensity = 10
 # shift: number subtracted from the coordinate before plotting,
 #        or 'auto' = the position where gapA crosses gapA_iso (this becomes r = 0)
 extra = {
-    # 'Line-Data-x_axis-A_al_i-l_Vector-parallel-w-AB_Wall.csv': dict(x='Points:0', sign=+1, shift='auto', marker='o', ms=4, every=PlotDataDensity, fc='gold', label=r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}}$')
-    'Line-Data-y_axis-A_al_i-along-olive-tips.csv': dict(x='Points:1', sign=+1, shift='auto', marker='o', ms=4, every=PlotDataDensity, fc='gold', label=r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}}$',    
-    'Line-Data-z_axis-A_al_i-l_Vector-perpendicular-w-AB_Wall.csv': dict(x='Points:2', sign=+1, shift='auto', marker='s', ms=4, every=PlotDataDensity, fc='lightskyblue', label=r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}}$'),
+    'Line-Data-x_axis-A_al_i-l_Vector-parallel-w-AB_Wall.csv': dict(x='Points:0', sign=+1, shift='auto', marker='o', ms=4, every=PlotDataDensity, fc='gold', label=r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}}$')
+    # 'Line-Data-y_axis-A_al_i-along-olive-tips.csv': dict(x='Points:1', sign=+1, shift='auto', marker='o', ms=4, every=PlotDataDensity, fc='gold', label=r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}}$')    
+    # 'Line-Data-z_axis-A_al_i-l_Vector-perpendicular-w-AB_Wall.csv': dict(x='Points:2', sign=+1, shift='auto', marker='s', ms=4, every=PlotDataDensity, fc='lightskyblue', label=r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}}$'),
 }
 r_max = 25.0        # cutoff of plot where r <= r_max (None = no cutoff)
 gapA_color_line = 'k'          # sqrt(A†A) from the extra line data
@@ -27,17 +27,24 @@ gapA_color_mark = 'magenta'    # sqrt(A†A) from Mark's flat-wall data
 gapA_color_bubble = 'teal'     # ||A|| from the line_xxxx (relaxing bubble) data
 
 # ******************************************************
+# "Flat" is a improper word here, becasue spherical solution is 1D but not Flat
 FlatABWalls_PlotSwitch = 'ON'
-Flat_ABWalls_dir = '/home/heidi/Documents/dyGiLa-project/dyGiLa-visualization-images/B-phase-Bubble/Flat-ABWall-Solution-fromMark-27bar/AB_wall_sol_axis-{:}.csv'
+# Flat_ABWalls_dir = '/home/heidi/Documents/dyGiLa-project/dyGiLa-visualization-images/B-phase-Bubble/Flat-ABWall-Solution-fromMark-27bar/AB_wall_sol_axis-{:}.csv'
+Flat_ABWalls_dir = '/home/heidi/Documents/dyGiLa-project/dyGiLa-visualization-images/B-phase-Bubble/Spherical-ABWall-Solution-fromMark-27bar-0.4Tc/sph_sym_AB_bubble_sol_axis-{:}.csv'    
 # header='r,A11,A12,A13,A21,A22,A23,A31,A32,A33'
-gapA_isoValue_FlatWall = 1.99
+gapA_isoValue_FlatWall = 3.907
 
 # axes_id    = [0, 1, 2]
 axes_id    = [2]
-axes_name  = {0: r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}},R=\infty$',
-              1: 'flat wall, $y$',
-              2: r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}},R=\infty$'}
+# axes_name  = {0: r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}},R=\infty$',
+#               1: 'flat wall, $y$',
+#               2: r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}},R=\infty$'}
 
+axes_name  = {0: r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}} I$',
+              1: r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}} II$',
+              2: r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}}$'}
+
+    
 mark_markers = False # True for marker, False no marker
 markers    = {0: '*', 1: 'P', 2: 'X'}   # star, filled plus, filled cross: all different from o and s
 
@@ -76,7 +83,7 @@ bubble_cross = 'first'    # which crossing is 0: 'first' = outer face of the wal
 # plot configuration
 fig_size  = (8, 5.5)     # figure size in inches (width, height)
 fig_dpi   = 300          # resolution of the saved file
-save_path = '/home/heidi/Documents/dyGiLa-project/dyGiLa-visualization-images/B-phase-Bubble/BBubble-l-perp-w-Wall-FlatWall-config-27bar-T0.4Tc.png'   # .png, .pdf or .svg; None = do not save
+save_path = '/home/heidi/Documents/dyGiLa-project/dyGiLa-visualization-images/B-phase-Bubble/BBubble-l-perp-w-Wall-SphWall-config-27bar-T0.4Tc.png'   # .png, .pdf or .svg; None = do not save
 
 # plot box position inside the figure, as fractions of the figure (0 to 1)
 box_left, box_right, box_bottom, box_top = 0.15, 0.97, 0.15, 0.98
@@ -210,7 +217,7 @@ if RelaxingBubble_xyzAxis_PlotSwitch == 'ON':
                                 markeredgewidth=1.0, label=s['label']))            
 
 # ======================================================
-#    plot flat ABwall solutions from Mark
+#    plot spherical or flat ABwall solutions from Mark
 # ======================================================
 # ---- load: every line = r, A11, A12, ..., A33 (all stored as complex numbers) ----
 if FlatABWalls_PlotSwitch == 'ON':    
@@ -235,14 +242,14 @@ if FlatABWalls_PlotSwitch == 'ON':
         # NEW: same cutoff as for the other data
         keep_m = (xm <= r_max) if r_max is not None else np.ones(len(xm), dtype=bool)
 
-        ax.plot(xm[keep_m], 1.9*gapA_M[keep_m], color=gapA_color_mark, ls='-', lw=LineWidth,
+        ax.plot(xm[keep_m], gapA_M[keep_m], color=gapA_color_mark, ls='-', lw=LineWidth,
                 marker=markers[axis] if mark_markers else 'none', ms=ms, markevery=every)
         gapA_handles.append(Line2D([], [], color=gapA_color_mark, ls='-', lw=LineWidth,
                                    label=r'$||A||$, ' + axes_name[axis]))        
         for k, c in enumerate(comps):
-            ax.plot(xm[keep_m], 1.9*A[keep_m, k].real, color=color_of[c], ls='-', lw=LineWidth,
+            ax.plot(xm[keep_m], A[keep_m, k].real, color=color_of[c], ls='-', lw=LineWidth,
                     marker=markers[axis] if mark_markers else 'none', ms=ms, markevery=every)
-            ax.plot(xm[keep_m], 1.9*A[keep_m, k].imag, color=color_of[c], ls='--', lw=LineWidth,
+            ax.plot(xm[keep_m], A[keep_m, k].imag, color=color_of[c], ls='--', lw=LineWidth,
                     marker=markers[axis] if mark_markers else 'none', ms=ms, markevery=every,
                     markerfacecolor='none')            
 
