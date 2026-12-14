@@ -9,7 +9,7 @@ from matplotlib.lines import Line2D
 # ===================== edit these =====================
 RelaxingBubble_xyzAxis_PlotSwitch = 'ON'
 data_load_dir = '/home/heidi/Documents/dyGiLa-project/dyGiLa-visualization-images/B-phase-Bubble'
-gapA_isoValue = 3.907 #4.0, 3.95, 3.905, 3.907  # the isovalue gapA, which is used by shift='auto' to locate the center of Wall)
+gapA_isoValue = 3.8520 # type(i): 3.8836, type(ii): 3.8520, l-parallel-n: 3.9060  # the isovalue gapA, which is used by shift='auto' to locate the center of Wall)
 PlotDataDensity = 10
 # B-Bubble line profile data
 # x    : column used as the x axis
@@ -17,9 +17,9 @@ PlotDataDensity = 10
 # shift: number subtracted from the coordinate before plotting,
 #        or 'auto' = the position where gapA crosses gapA_iso (this becomes r = 0)
 extra = {
-    'Line-Data-x_axis-A_al_i-l_Vector-parallel-w-AB_Wall.csv': dict(x='Points:0', sign=+1, shift='auto', marker='o', ms=4, every=PlotDataDensity, fc='gold', label=r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}}$')
-    # 'Line-Data-y_axis-A_al_i-along-olive-tips.csv': dict(x='Points:1', sign=+1, shift='auto', marker='o', ms=4, every=PlotDataDensity, fc='gold', label=r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}}$')    
-    # 'Line-Data-z_axis-A_al_i-l_Vector-perpendicular-w-AB_Wall.csv': dict(x='Points:2', sign=+1, shift='auto', marker='s', ms=4, every=PlotDataDensity, fc='lightskyblue', label=r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}}$'),
+    #'Line-Data-x_axis-A_al_i-l_Vector-parallel-w-AB_Wall.csv': dict(x='Points:0', sign=+1, shift='auto', marker='o', ms=4, every=PlotDataDensity, fc='gold', label=r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}}$')
+    'Line-Data-y_axis-A_al_i-along-olive-tips.csv': dict(x='Points:1', sign=+1, shift='auto', marker='d', ms=4, every=PlotDataDensity, fc='gold', label=r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}}$')    
+    #'Line-Data-z_axis-A_al_i-l_Vector-perpendicular-w-AB_Wall.csv': dict(x='Points:2', sign=+1, shift='auto', marker='s', ms=4, every=PlotDataDensity, fc='lightskyblue', label=r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}}$')
 }
 r_max = 25.0        # cutoff of plot where r <= r_max (None = no cutoff)
 gapA_color_line = 'k'          # sqrt(A†A) from the extra line data
@@ -32,17 +32,14 @@ FlatABWalls_PlotSwitch = 'ON'
 # Flat_ABWalls_dir = '/home/heidi/Documents/dyGiLa-project/dyGiLa-visualization-images/B-phase-Bubble/Flat-ABWall-Solution-fromMark-27bar/AB_wall_sol_axis-{:}.csv'
 Flat_ABWalls_dir = '/home/heidi/Documents/dyGiLa-project/dyGiLa-visualization-images/B-phase-Bubble/Spherical-ABWall-Solution-fromMark-27bar-0.4Tc/sph_sym_AB_bubble_sol_axis-{:}.csv'    
 # header='r,A11,A12,A13,A21,A22,A23,A31,A32,A33'
-gapA_isoValue_FlatWall = 3.907
+gapA_isoValue_FlatWall = 3.9587 # type(i): 3.907, type(ii): 3.9587, l-parallel-n: 3.8655
 
 # axes_id    = [0, 1, 2]
-axes_id    = [2]
-# axes_name  = {0: r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}},R=\infty$',
-#               1: 'flat wall, $y$',
-#               2: r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}},R=\infty$'}
+axes_id    = [1] # 0 -> x, 1 -> y, 2 -> z
 
-axes_name  = {0: r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}} I$',
-              1: r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}} II$',
-              2: r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}}$'}
+axes_name  = {0: r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}} \,\, \mathrm{type(i)}$',
+              1: r'$\hat{\mathbf{l}} \perp \hat{\mathbf{n}} \,\, \mathrm{type(ii)}$',
+              2: r'$\hat{\mathbf{l}} \parallel \hat{\mathbf{n}}$'}
 
     
 mark_markers = False # True for marker, False no marker
@@ -83,7 +80,7 @@ bubble_cross = 'first'    # which crossing is 0: 'first' = outer face of the wal
 # plot configuration
 fig_size  = (8, 5.5)     # figure size in inches (width, height)
 fig_dpi   = 300          # resolution of the saved file
-save_path = '/home/heidi/Documents/dyGiLa-project/dyGiLa-visualization-images/B-phase-Bubble/BBubble-l-perp-w-Wall-SphWall-config-27bar-T0.4Tc.png'   # .png, .pdf or .svg; None = do not save
+save_path = '/home/heidi/Documents/dyGiLa-project/dyGiLa-visualization-images/B-phase-Bubble/BBubble-l-PerpwNormal-SphWall-typeII-config-27bar-T0.4Tc.png'   # .png, .pdf
 
 # plot box position inside the figure, as fractions of the figure (0 to 1)
 box_left, box_right, box_bottom, box_top = 0.15, 0.97, 0.15, 0.98
@@ -94,9 +91,9 @@ box_left, box_right, box_bottom, box_top = 0.15, 0.97, 0.15, 0.98
 # =====================================================
 fig, ax = plt.subplots(figsize=fig_size)
 
-# ======================================================
-#  AMatrix Bubble line extracted data plots
-# ======================================================
+# ================================================================
+#  AMatrix profile n.l evolution, line-extracted data plots from numeric Bubble solution
+# ================================================================
 all_files = sorted(glob.glob(os.path.join(out_dir, 'line_*.csv')))
 
 if last_idx is None or last_idx >= len(all_files):
@@ -179,9 +176,9 @@ if RelaxingBubble_ABWallEvolation_PlotSwitch == 'ON':
     gapA_handles.append(Line2D([], [], color=gapA_color_bubble, ls='-', lw=LineWidth,
                                label=r'$||A||$, ' + bubble_label))
     
-# ======================================================
-#  plot 3rd path loaded data
-# ======================================================
+# =======================================================================================
+#  plot 3rd party loaded data: line-extracted profile along x,y,z axis of numeric bubble
+# =======================================================================================
 if RelaxingBubble_xyzAxis_PlotSwitch == 'ON':
     proxy_handles = []
     for fname, s in extra.items():
@@ -218,6 +215,7 @@ if RelaxingBubble_xyzAxis_PlotSwitch == 'ON':
 
 # ======================================================
 #    plot spherical or flat ABwall solutions from Mark
+#    The control switch is named as "FlatABwalls", which improper
 # ======================================================
 # ---- load: every line = r, A11, A12, ..., A33 (all stored as complex numbers) ----
 if FlatABWalls_PlotSwitch == 'ON':    
